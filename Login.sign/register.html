@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Đăng ký - BABY STORE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Pacifico&display=swap');
+    .navbar-brand { padding: 0 18px; height: 56px; display: flex; align-items: center; gap: 10px; text-decoration: none !important; }
+    .brand-icon { font-size: 24px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-main { font-family: 'Pacifico', cursive; font-size: 18px; color: #fff; letter-spacing: 1px; }
+    .brand-sub { font-family: 'Nunito', sans-serif; font-size: 9px; color: rgba(255,200,210,0.85); letter-spacing: 2.5px; text-transform: uppercase; margin-top: 2px; }
+    .navbar { background: linear-gradient(90deg, #1a1a2e, #0f3460) !important; border: none !important; min-height: 56px; }
+    .navbar-inverse .navbar-nav > li > a { font-family: 'Nunito', sans-serif; font-weight: 700; }
+    .navbar-inverse .navbar-toggle .icon-bar { background-color: #ff6b9d !important; }
+    body { background: linear-gradient(135deg, #fff0f3 0%, #fce4ec 100%); font-family: Arial, sans-serif; min-height: 100vh; }
+    .jumbotron {
+      margin-bottom: 0;
+      background-image: url('../IMAGE/banner1.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      padding: 40px 0;
+    }
+    .jumbotron h1 { font-size: 42px; color: #fff; letter-spacing: 3px; margin: 0; text-shadow: 1px 2px 6px rgba(0,0,0,0.7); }
+    .jumbotron p  { color: rgba(255,255,255,0.95); margin: 6px 0 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); }
+    .navbar { border-radius: 0; margin-bottom: 0; }
+    .page-wrap { max-width: 520px; margin: 36px auto 60px; padding: 0 15px; }
+    .form-box {
+      background: #fff; padding: 32px 30px; border-radius: 12px;
+      border: 1px solid #ffe0e6; box-shadow: 0 6px 24px rgba(160,0,0,0.10);
+    }
+    .form-title { text-align: center; color: #a00000; margin: 0 0 6px; font-size: 22px; font-weight: bold; }
+    .form-subtitle { text-align: center; color: #999; font-size: 13px; margin-bottom: 22px; }
+    .form-label { font-size: 13.5px; color: #555; font-weight: bold; margin-bottom: 5px; }
+    .form-control { height: 42px; border-radius: 6px; border: 1px solid #ddd; font-size: 14px; }
+    .form-control:focus { border-color: #a00000; box-shadow: 0 0 0 3px rgba(160,0,0,0.10); }
+    .btn-register {
+      background: #a00000; color: white; height: 44px;
+      font-weight: bold; font-size: 15px; border-radius: 6px; border: none;
+      width: 100%; cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s;
+    }
+    .btn-register:hover { background: #c40000; color: #fff; }
+    .btn-verify {
+      background: #007700; color: white; height: 44px;
+      font-weight: bold; font-size: 15px; border-radius: 6px; border: none;
+      width: 100%; cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .btn-verify:hover { background: #009900; color: #fff; }
+    .bottom-link { margin-top: 16px; text-align: center; font-size: 13.5px; color: #666; }
+    .bottom-link a { color: #a00000; font-weight: bold; }
+    .divider-line { border-top: 1px solid #f0f0f0; margin: 18px 0; }
+    #reg-msg { display: none; }
+    .input-icon { position: relative; }
+    .input-icon .glyphicon { position: absolute; right: 12px; top: 13px; color: #bbb; font-size: 14px; }
+    footer { background: #222; color: #ccc; padding: 25px; text-align: center; }
+    footer a { color: #ffaaaa; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    #otp-section {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: #f9fff9;
+      border: 1px solid #c3e6cb;
+      border-radius: 8px;
+    }
+    #otp-countdown { color: #999; font-size: 12px; display: block; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="jumbotron">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Quần áo, phụ kiện cho trẻ em</p>
+  </div>
+</div>
+
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" aria-expanded="false" data-toggle="collapse" data-target="#navReg">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="../index.html">
+        <span class="brand-icon">🧸</span>
+        <span class="brand-text">
+          <span class="brand-main">BabyStore</span>
+          <span class="brand-sub">Thời trang trẻ em</span>
+        </span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="navReg">
+      <ul class="nav navbar-nav">
+        <li><a href="../index.html">Trang chủ</a></li>
+        <li><a href="../product.html">Sản Phẩm</a></li>
+        <li><a href="../Sale.html">Giảm giá</a></li>
+        <li><a href="../lienhe.html">Liên Hệ</a></li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="login.html"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+        <li class="active"><a href="register.html"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="form-box">
+    <h3 class="form-title">📝 Tạo tài khoản mới</h3>
+    <p class="form-subtitle">Đăng ký để mua sắm và theo dõi đơn hàng dễ dàng hơn</p>
+
+    <div id="reg-msg"></div>
+
+    <div class="form-group">
+      <label class="form-label">Họ và tên <span style="color:#a00000;">*</span></label>
+      <div class="input-icon">
+        <input type="text" id="fullname" class="form-control" placeholder="Nhập họ và tên đầy đủ" autocomplete="name">
+        <span class="glyphicon glyphicon-user"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email <span style="color:#a00000;">*</span></label>
+      <div class="input-icon">
+        <input type="email" id="email" class="form-control" placeholder="ten@gmail.com" autocomplete="email">
+        <span class="glyphicon glyphicon-envelope"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Số điện thoại <span style="color:#a00000;">*</span></label>
+      <div class="input-icon">
+        <input type="tel" id="phone" class="form-control" placeholder="0900 000 000" autocomplete="tel">
+        <span class="glyphicon glyphicon-phone"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Mật khẩu <span style="color:#a00000;">*</span></label>
+      <div class="input-icon">
+        <input type="password" id="password" class="form-control" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password">
+        <span class="glyphicon glyphicon-lock"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nhập lại mật khẩu <span style="color:#a00000;">*</span></label>
+      <div class="input-icon">
+        <input type="password" id="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+        <span class="glyphicon glyphicon-ok-circle"></span>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;">
+      <button class="btn-register" id="btn-send-otp" onclick="registerUser()">
+        <span class="glyphicon glyphicon-check"></span> &nbsp;ĐĂNG KÝ TÀI KHOẢN
+      </button>
+    </div>
+
+    <!-- OTP Section -->
+    <div id="otp-section">
+      <div class="form-group" style="margin-bottom:8px;">
+        <label class="form-label">
+          <span class="glyphicon glyphicon-envelope"></span>
+          Mã xác nhận <span style="color:#a00000;">*</span>
+        </label>
+        <div class="input-icon">
+          <input type="text" id="otp-input" class="form-control"
+                 placeholder="Nhập mã 6 số gửi về email" maxlength="6"
+                 style="letter-spacing:4px; font-size:18px; font-weight:bold; text-align:center;">
+          <span class="glyphicon glyphicon-asterisk"></span>
+        </div>
+        <small id="otp-countdown"></small>
+      </div>
+      <button class="btn-verify" onclick="verifyOTP()">
+        <span class="glyphicon glyphicon-ok"></span> &nbsp;XÁC NHẬN MÃ
+      </button>
+      <div style="margin-top:10px; text-align:center;">
+        <a href="#" onclick="resendOTP(); return false;" style="color:#a00000; font-size:13px;">
+          <span class="glyphicon glyphicon-refresh"></span> Gửi lại mã
+        </a>
+      </div>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="bottom-link">Đã có tài khoản? <a href="login.html">Đăng nhập ngay →</a></div>
+    <div class="bottom-link" style="margin-top:8px;"><a href="../index.html">← Quay về trang chủ</a></div>
+  </div>
+</div>
+
+<footer>
+  <p style="margin:0;">&copy; 2024 BABY STORE - Quần áo, phụ kiện cho trẻ em</p>
+</footer>
+
+<script src="account.js"></script>
+<script>
+  // =============================================
+  //   CẤU HÌNH EMAILJS — thay 3 giá trị bên dưới
+  // =============================================
+  const EMAILJS_PUBLIC_KEY  = 'IRyAJWjHSbJpYtpW0';   // Account > Public Key
+  const EMAILJS_SERVICE_ID  = 'service_pf3hj0n';   // Email Services > Service ID
+  const EMAILJS_TEMPLATE_ID = 'template_ujln5f6';  // Email Templates > Template ID
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  // =============================================
+  let currentOTP    = '';
+  let otpExpireTime = null;
+  let countdownTimer = null;
+
+  function showMsg(msg, type) {
+    const el = document.getElementById('reg-msg');
+    el.style.display = 'block';
+    el.className = 'alert alert-' + type;
+    el.innerHTML = msg;
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function generateOTP() {
+    return Math.floor(100000 + Math.random() * 900000).toString();
+  }
+
+  function startCountdown(seconds) {
+    clearInterval(countdownTimer);
+    const el = document.getElementById('otp-countdown');
+    countdownTimer = setInterval(function() {
+      seconds--;
+      if (seconds > 0) {
+        el.textContent = '⏱ Mã hết hạn sau: ' + seconds + 's';
+        el.style.color = seconds <= 30 ? '#cc0000' : '#999';
+      } else {
+        clearInterval(countdownTimer);
+        el.textContent = '❌ Mã đã hết hạn. Vui lòng gửi lại.';
+        el.style.color = '#cc0000';
+      }
+    }, 1000);
+  }
+
+  async function registerUser() {
+    const fullname = document.getElementById('fullname').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm  = document.getElementById('confirmPassword').value;
+
+    if (!fullname || !email || !phone || !password || !confirm)
+      return showMsg('⚠️ Vui lòng điền đầy đủ thông tin.', 'warning');
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return showMsg('⚠️ Email không hợp lệ.', 'warning');
+
+    if (!/^(0[3|5|7|8|9])+([0-9]{8})$/.test(phone))
+      return showMsg('⚠️ Số điện thoại không hợp lệ.', 'warning');
+
+    if (password.length < 6)
+      return showMsg('⚠️ Mật khẩu tối thiểu 6 ký tự.', 'warning');
+
+    if (password !== confirm)
+      return showMsg('⚠️ Mật khẩu nhập lại không khớp.', 'warning');
+
+    // Kiểm tra email đã đăng ký chưa
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    if (users.some(function(u) { return u.email === email; }))
+      return showMsg('⚠️ Email này đã được đăng ký. Vui lòng dùng email khác.', 'warning');
+
+    const btn = document.getElementById('btn-send-otp');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="glyphicon glyphicon-refresh"></span> &nbsp;Đang gửi...';
+    showMsg('⏳ Đang gửi mã xác nhận đến <b>' + email + '</b>...', 'info');
+
+    currentOTP    = generateOTP();
+    otpExpireTime = Date.now() + 5 * 60 * 1000;
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email : email,
+        to_name  : fullname,
+        otp_code : currentOTP
+      });
+
+      showMsg(
+        '✅ Mã xác nhận đã gửi về <b>' + email + '</b>.<br>' +
+        '<small>Không thấy? Kiểm tra thư mục <b>Spam / Quảng cáo</b>.</small>',
+        'success'
+      );
+      document.getElementById('otp-section').style.display = 'block';
+      document.getElementById('otp-input').focus();
+      startCountdown(300);
+
+      btn.disabled = false;
+      btn.innerHTML = '<span class="glyphicon glyphicon-refresh"></span> &nbsp;GỬI LẠI MÃ';
+
+    } catch (err) {
+      showMsg('❌ Gửi email thất bại: ' + (err.text || JSON.stringify(err)), 'danger');
+      btn.disabled = false;
+      btn.innerHTML = '<span class="glyphicon glyphicon-check"></span> &nbsp;ĐĂNG KÝ TÀI KHOẢN';
+    }
+  }
+
+  function verifyOTP() {
+    const entered = document.getElementById('otp-input').value.trim();
+
+    if (!entered)
+      return showMsg('⚠️ Vui lòng nhập mã xác nhận.', 'warning');
+
+    if (Date.now() > otpExpireTime)
+      return showMsg('❌ Mã đã hết hạn. Vui lòng bấm <b>Gửi lại mã</b>.', 'danger');
+
+    if (entered !== currentOTP)
+      return showMsg('❌ Mã xác nhận không đúng. Vui lòng thử lại.', 'danger');
+
+    // Lưu tài khoản vào localStorage
+    const fullname = document.getElementById('fullname').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value;
+
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    users.push({ fullname, email, phone, password });
+    localStorage.setItem('users', JSON.stringify(users));
+
+    // Gửi thông tin về Formspree
+    fetch('https://formspree.io/f/mdajayep', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        'Họ và tên'    : fullname,
+        'Email'        : email,
+        'Số điện thoại': phone,
+        'Thời gian'    : new Date().toLocaleString('vi-VN')
+      })
+    }).catch(function() {});
+
+    clearInterval(countdownTimer);
+    document.getElementById('otp-section').style.display = 'none';
+
+    showMsg('🎉 Đăng ký thành công! Đang chuyển về trang đăng nhập...', 'success');
+    setTimeout(function() { window.location.href = 'login.html'; }, 2000);
+  }
+
+  function resendOTP() {
+    document.getElementById('otp-input').value = '';
+    clearInterval(countdownTimer);
+    registerUser();
+  }
+
+  // Enter ở ô OTP → xác nhận luôn
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('otp-input').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') verifyOTP();
+    });
+    document.getElementById('confirmPassword').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') registerUser();
+    });
+  });
+</script>
+</body>
+</html>

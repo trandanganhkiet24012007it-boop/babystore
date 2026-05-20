@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Đăng nhập - BABY STORE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Pacifico&display=swap');
+    .navbar-brand { padding: 0 18px; height: 56px; display: flex; align-items: center; gap: 10px; text-decoration: none !important; }
+    .brand-icon { font-size: 24px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-main { font-family: 'Pacifico', cursive; font-size: 18px; color: #fff; letter-spacing: 1px; }
+    .brand-sub { font-family: 'Nunito', sans-serif; font-size: 9px; color: rgba(255,200,210,0.85); letter-spacing: 2.5px; text-transform: uppercase; margin-top: 2px; }
+    .navbar { background: linear-gradient(90deg, #1a1a2e, #0f3460) !important; border: none !important; min-height: 56px; }
+    .navbar-inverse .navbar-nav > li > a { font-family: 'Nunito', sans-serif; font-weight: 700; }
+    .navbar-inverse .navbar-toggle .icon-bar { background-color: #ff6b9d !important; }
+    body { background: linear-gradient(135deg, #fff0f3 0%, #fce4ec 100%); font-family: Arial, sans-serif; min-height: 100vh; }
+    .jumbotron {
+      margin-bottom: 0;
+      background-image: url('../IMAGE/banner1.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      padding: 40px 0;
+    }
+    .jumbotron h1 { font-size: 42px; color: #fff; letter-spacing: 3px; margin: 0; text-shadow: 1px 2px 6px rgba(0,0,0,0.7); }
+    .jumbotron p  { color: rgba(255,255,255,0.95); margin: 6px 0 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); }
+    .navbar { border-radius: 0; margin-bottom: 0; }
+    .page-wrap { max-width: 440px; margin: 40px auto 60px; padding: 0 15px; }
+    .form-box {
+      background: #fff; padding: 32px 30px; border-radius: 12px;
+      border: 1px solid #ffe0e6; box-shadow: 0 6px 24px rgba(160,0,0,0.10);
+    }
+    .form-title { text-align: center; color: #a00000; margin: 0 0 6px; font-size: 22px; font-weight: bold; }
+    .form-subtitle { text-align: center; color: #999; font-size: 13px; margin-bottom: 22px; }
+    .form-label { font-size: 13.5px; color: #555; font-weight: bold; margin-bottom: 5px; }
+    .form-control { height: 42px; border-radius: 6px; border: 1px solid #ddd; font-size: 14px; }
+    .form-control:focus { border-color: #a00000; box-shadow: 0 0 0 3px rgba(160,0,0,0.10); }
+    .btn-login {
+      background: #2e7d32; color: white; height: 44px;
+      font-weight: bold; font-size: 15px; border-radius: 6px; border: none;
+      width: 100%; cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s;
+    }
+    .btn-login:hover { background: #388e3c; color: #fff; }
+    .bottom-link { margin-top: 16px; text-align: center; font-size: 13.5px; color: #666; }
+    .bottom-link a { color: #a00000; font-weight: bold; }
+    .divider-line { border-top: 1px solid #f0f0f0; margin: 18px 0; }
+    #login-msg { display: none; }
+    .input-icon { position: relative; }
+    .input-icon .glyphicon { position: absolute; right: 12px; top: 13px; color: #bbb; font-size: 14px; }
+    footer { background: #222; color: #ccc; padding: 25px; text-align: center; }
+    footer a { color: #ffaaaa; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="jumbotron">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Quần áo, phụ kiện cho trẻ em</p>
+  </div>
+</div>
+
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" aria-expanded="false" data-toggle="collapse" data-target="#navLogin">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="../index.html">
+        <span class="brand-icon">🧸</span>
+        <span class="brand-text">
+          <span class="brand-main">BabyStore</span>
+          <span class="brand-sub">Thời trang trẻ em</span>
+        </span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="navLogin">
+      <ul class="nav navbar-nav">
+        <li><a href="../index.html">Trang chủ</a></li>
+        <li><a href="../product.html">Sản Phẩm</a></li>
+        <li><a href="../Sale.html">Giảm giá</a></li>
+        <li><a href="../lienhe.html">Liên Hệ</a></li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="active"><a href="login.html"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+        <li><a href="register.html"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="form-box">
+    <h3 class="form-title">🔐 Đăng nhập</h3>
+    <p class="form-subtitle">Chào mừng bạn quay lại BABY STORE!</p>
+
+    <!-- Khu vực hiển thị thông báo -->
+    <div id="login-msg"></div>
+
+    <div class="form-group">
+      <label class="form-label">Email <span style="color:#a00000;">*</span></label>
+      <div class="input-icon">
+        <input type="email" id="loginEmail" class="form-control" placeholder="Nhập email của bạn" autocomplete="email">
+        <span class="glyphicon glyphicon-envelope"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Mật khẩu <span style="color:#a00000;">*</span></label>
+      <div class="input-icon">
+        <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu" autocomplete="current-password">
+        <span class="glyphicon glyphicon-lock"></span>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;">
+      <button class="btn-login" onclick="loginUser()">
+        <span class="glyphicon glyphicon-log-in"></span> &nbsp;ĐĂNG NHẬP
+      </button>
+    </div>
+
+    <div class="divider-line"></div>
+    <div class="bottom-link">Chưa có tài khoản? <a href="register.html">Đăng ký ngay →</a></div>
+    <div class="bottom-link" style="margin-top:8px;"><a href="../index.html">← Quay về trang chủ</a></div>
+  </div>
+</div>
+
+<footer>
+  <p style="margin:0;">&copy; 2024 BABY STORE - Quần áo, phụ kiện cho trẻ em</p>
+</footer>
+
+<script src="account.js"></script>
+<script>
+  document.getElementById('loginPassword').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') loginUser();
+  });
+  // Fix Bootstrap 3 navbar toggle
+  document.querySelectorAll('.navbar-toggle[data-toggle="collapse"]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var target = document.querySelector(btn.getAttribute('data-target'));
+      if (!target) return;
+      if (target.classList.contains('in')) {
+        target.classList.remove('in'); target.style.height = '0';
+        btn.setAttribute('aria-expanded','false');
+      } else {
+        target.classList.add('in'); target.style.height = 'auto';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+	var FORMSPREE_URL = "https://formspree.io/f/xvzyzdak";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liên Hệ - BABY STORE</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+<!-- ====== BANNER ====== -->
+<div class="jumbotron" style="background-image:url('IMAGE/banner1.jpg'); padding:45px 15px;">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Liên hệ với chúng tôi</p>
+  </div>
+</div>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" aria-expanded="false" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-icon">🧸</span>
+        <span class="brand-text">
+          <span class="brand-main">BabyStore</span>
+          <span class="brand-sub">Thời trang trẻ em</span>
+        </span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="nav navbar-nav">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="product.html">Sản Phẩm</a></li>
+        <li><a href="Sale.html">Giảm giá</a></li>
+        <li class="active"><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <!-- Tìm kiếm đơn hàng -->
+        <li>
+          <form class="navbar-form search-order-form" id="order-search-form">
+            <div class="input-group">
+              <input type="text" id="order-search-input" class="form-control" placeholder="Tìm đơn hàng...">
+              <span class="input-group-btn">
+                <button type="submit" class="btn-search-order">
+                  <span class="glyphicon glyphicon-search"></span>
+                </button>
+              </span>
+            </div>
+          </form>
+        </li>
+        <!-- Giỏ hàng -->
+        <li>
+          <a href="giohang.html">
+            <span class="glyphicon glyphicon-shopping-cart"></span>
+            Giỏ hàng <span class="badge" id="cart-count">0</span>
+          </a>
+        </li>
+        <!-- Tài khoản -->
+        <li class="dropdown account-box">
+          <a href="#" id="account-name" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span> Tài Khoản <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu" id="account-menu">
+            <li><a href="Login.sign/login.html"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+            <li><a href="Login.sign/register.html"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== BREADCRUMB ====== -->
+<div class="container" style="margin-top:14px;">
+  <ol class="breadcrumb" style="background:none;padding:0;font-size:13px;">
+    <li><a href="index.html">Trang chủ</a></li>
+    <li class="active">Liên hệ</li>
+  </ol>
+</div>
+
+<!-- ====== CONTACT SECTION ====== -->
+<div class="container contact-section">
+  <div class="row">
+
+    <!-- LEFT: Thông tin liên hệ + Form -->
+    <div class="col-md-5">
+      <div class="contact-info-box">
+        <h2>BABY STORE</h2>
+        <p style="color:#666;font-size:14px;margin-bottom:22px;">Chúng tôi luôn sẵn sàng hỗ trợ bạn! Hãy liên hệ với chúng tôi qua các kênh bên dưới.</p>
+
+        <div class="contact-info-item">
+          <span class="glyphicon glyphicon-map-marker"></span>
+          <div>
+            <strong>Địa chỉ:</strong><br>
+            123 Đường Trẻ Em, Phường Bình An,<br>
+            Quận 7, TP. Hồ Chí Minh
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="glyphicon glyphicon-phone"></span>
+          <div>
+            <strong>Số điện thoại:</strong><br>
+            <a href="tel:0900000000" style="color:#a00000;">0794 901 033</a>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="glyphicon glyphicon-envelope"></span>
+          <div>
+            <strong>Email:</strong><br>
+            <a href="mailto:support@babystore.vn" style="color:#a00000;">kietdang.bctech@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="glyphicon glyphicon-time"></span>
+          <div>
+            <strong>Giờ làm việc:</strong><br>
+            Thứ 2 – Chủ nhật: 8:00 – 22:00
+          </div>
+        </div>
+
+        <!-- Social links -->
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid #eee;">
+          <strong style="display:block;margin-bottom:10px;">Kết nối với chúng tôi:</strong>
+          <a href="#" style="display:inline-block;background:#1877f2;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;font-size:13px;margin-right:8px;">
+            <span class="glyphicon glyphicon-globe"></span> Facebook
+          </a>
+          <a href="#" style="display:inline-block;background:#e1306c;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;font-size:13px;">
+            <span class="glyphicon glyphicon-camera"></span> Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form liên hệ + Bản đồ -->
+    <div class="col-md-7">
+      <div class="contact-form-box">
+        <h3>LIÊN HỆ VỚI CHÚNG TÔI</h3>
+
+        <div class="row">
+          <div class="col-sm-6">
+            <input type="text" class="form-control" id="contact-name" placeholder="Họ và tên *">
+          </div>
+          <div class="col-sm-6">
+            <input type="email" class="form-control" id="contact-email" placeholder="Email *">
+          </div>
+        </div>
+
+        <input type="text" class="form-control" id="contact-phone" placeholder="Số điện thoại *">
+
+        <select class="form-control" id="contact-subject" style="margin-bottom:12px;font-size:14px;">
+          <option value="">-- Chủ đề liên hệ --</option>
+          <option>Hỏi về sản phẩm</option>
+          <option>Theo dõi đơn hàng</option>
+          <option>Đổi trả hàng</option>
+          <option>Hợp tác kinh doanh</option>
+          <option>Góp ý / Khiếu nại</option>
+          <option>Khác</option>
+        </select>
+
+        <textarea class="form-control" id="contact-message" rows="5" placeholder="Nhập nội dung *" style="resize:vertical;margin-bottom:14px;"></textarea>
+
+        <button class="btn-send-contact" onclick="sendContact()">
+          <span class="glyphicon glyphicon-send"></span> &nbsp;GỬI LIÊN HỆ CỦA BẠN
+        </button>
+      </div>
+
+      <!-- Bản đồ -->
+      <div class="map-box" style="margin-top:18px;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.5!2d106.698!3d10.771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f38f9ed887b%3A0x14aded5703768989!2zQuG6v24gVGjDoG5oIEhvOCBDaMOtIE1pbmg!5e0!3m2!1svi!2svn!4v1700000000000!5m2!1svi!2svn"
+          width="100%"
+          height="280"
+          style="border:0;display:block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-4">
+        <strong>BABY STORE</strong>
+        <p style="font-size:13px;margin-top:8px;">Quần áo, phụ kiện cho trẻ em chất lượng cao.</p>
+      </div>
+      <div class="col-sm-4">
+        <strong>Liên kết</strong>
+        <ul style="list-style:none;padding:0;margin-top:8px;font-size:13px;">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="product.html">Sản phẩm</a></li>
+          <li><a href="Sale.html">Giảm giá</a></li>
+          <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-4">
+        <strong>Liên hệ</strong>
+        <p style="font-size:13px;margin-top:8px;">
+          📍 123 Đường Trẻ Em, Q.7, TP.HCM<br>
+          📞 0900 000 000<br>
+          ✉️ support@babystore.vn
+        </p>
+      </div>
+    </div>
+    <hr style="border-color:#444;">
+    <p style="margin:0;font-size:12px;">&copy; 2024 BABY STORE - Tất cả quyền được bảo lưu.</p>
+  </div>
+</footer>
+
+<script src="common.js"></script>
+<script>
+  /* ============================================================
+     Gửi liên hệ lên Formspree (thay thế EmailJS)
+     FORMSPREE_CONTACT_URL: form ID riêng cho liên hệ
+     Nếu muốn dùng form khác, thay ID sau /f/
+  ============================================================ */
+  var FORMSPREE_CONTACT_URL = "https://formspree.io/f/xeedepwq";
+
+  function sendContact() {
+    var name    = document.getElementById("contact-name").value.trim();
+    var email   = document.getElementById("contact-email").value.trim();
+    var phone   = document.getElementById("contact-phone").value.trim();
+    var subject = document.getElementById("contact-subject").value;
+    var message = document.getElementById("contact-message").value.trim();
+
+    // Validate
+    if (!name || !email || !phone || !message) {
+      showToast("Vui lòng điền đầy đủ thông tin bắt buộc (*)!", "warning");
+      return;
+    }
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showToast("Email không hợp lệ, vui lòng kiểm tra lại!", "error");
+      return;
+    }
+    if (!subject) {
+      showToast("Vui lòng chọn chủ đề liên hệ!", "warning");
+      return;
+    }
+
+    // Disable nút, hiện loading
+    var btn = document.querySelector(".btn-send-contact");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="glyphicon glyphicon-refresh spin"></span> &nbsp;Đang gửi...';
+
+    fetch(FORMSPREE_CONTACT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: "[BabyStore] Liên hệ: " + subject + " - " + name,
+        ho_ten:       name,
+        email:        email,
+        so_dien_thoai: phone,
+        chu_de:       subject,
+        noi_dung:     message,
+        thoi_gian:    new Date().toLocaleString("vi-VN")
+      })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data.ok || data.next) {
+        showToast("✅ Gửi thành công! Chúng tôi sẽ phản hồi trong 24h.", "success", 5000);
+        document.getElementById("contact-name").value = "";
+        document.getElementById("contact-email").value = "";
+        document.getElementById("contact-phone").value = "";
+        document.getElementById("contact-subject").value = "";
+        document.getElementById("contact-message").value = "";
+      } else {
+        showToast("❌ Gửi thất bại! Vui lòng thử lại sau.", "error", 5000);
+      }
+      btn.disabled = false;
+      btn.innerHTML = '<span class="glyphicon glyphicon-send"></span> &nbsp;GỬI LIÊN HỆ CỦA BẠN';
+    })
+    .catch(function(err) {
+      showToast("❌ Lỗi kết nối! Vui lòng thử lại.", "error", 5000);
+      console.error("Formspree error:", err);
+      btn.disabled = false;
+      btn.innerHTML = '<span class="glyphicon glyphicon-send"></span> &nbsp;GỬI LIÊN HỆ CỦA BẠN';
+    });
+  }
+</script>
+<style>
+  /* Spinning icon khi đang gửi */
+  @keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+  .spin { display:inline-block; animation: spin 1s linear infinite; }
+  .btn-send-contact:disabled { opacity: 0.7; cursor: not-allowed; }
+</style>
+</body>
+</html>

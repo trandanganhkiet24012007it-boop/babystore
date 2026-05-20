@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BABY STORE - Phụ Kiện Trẻ Em</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+<div class="jumbotron">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Quần áo, phụ kiện cho trẻ em.</p>
+  </div>
+</div>
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" aria-expanded="false" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-icon">🧸</span>
+        <span class="brand-text">
+          <span class="brand-main">BabyStore</span>
+          <span class="brand-sub">Thời trang trẻ em</span>
+        </span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="nav navbar-nav">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="active"><a href="product.html">Sản Phẩm</a></li>
+        <li><a href="Sale.html">Giảm giá</a></li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+          <form class="navbar-form search-order-form" id="order-search-form">
+            <div class="input-group">
+              <input type="text" id="order-search-input" class="form-control" placeholder="Tìm đơn hàng...">
+              <span class="input-group-btn"><button type="submit" class="btn-search-order"><span class="glyphicon glyphicon-search"></span></button></span>
+            </div>
+          </form>
+        </li>
+        <li><a href="giohang.html"><span class="glyphicon glyphicon-shopping-cart"></span> Giỏ hàng <span class="badge" id="cart-count">0</span></a></li>
+        <li class="dropdown account-box">
+          <a href="#" id="account-name" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span> Tài Khoản <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu" id="account-menu">
+            <li><a href="Login.sign/login.html"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+            <li><a href="Login.sign/register.html"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<h2 class="section-title">PHỤ KIỆN TRẺ EM</h2>
+
+<div class="container-fluid" style="padding:0 15px;">
+  <div class="page-with-sidebar">
+    <aside class="sidebar-category">
+      <div class="sidebar-title">
+        <span><span class="glyphicon glyphicon-th-list"></span> DANH MỤC</span>
+        <button id="sidebar-toggle-btn" title="Thu gọn danh mục"><span class="glyphicon glyphicon-chevron-left"></span></button>
+      </div>
+      <ul>
+        <li><a href="index.html"><span class="cat-icon">🛍️</span> Tất cả sản phẩm</a></li>
+        <li><a href="cat-ao-so-sinh.html"><span class="cat-icon">👶</span> Áo sơ sinh</a></li>
+        <li><a href="cat-quan-ao-be-trai.html"><span class="cat-icon">👦</span> Quần áo bé trai</a></li>
+        <li><a href="cat-quan-ao-be-gai.html"><span class="cat-icon">👧</span> Quần áo bé gái</a></li>
+        <li><a href="cat-bo-do.html"><span class="cat-icon">🎀</span> Bộ đồ trẻ em</a></li>
+        <li><a href="cat-mu-non.html"><span class="cat-icon">🧢</span> Mũ nón</a></li>
+        <li><a href="cat-yem-du.html"><span class="cat-icon">🎽</span> Yếm dú</a></li>
+        <li><a href="cat-ao-khoac.html"><span class="cat-icon">🧥</span> Áo khoác</a></li>
+        <li><a href="cat-phu-kien.html" class="active"><span class="cat-icon">🧸</span> Phụ kiện</a></li>
+        <li><a href="Sale.html" style="color:#a00000;font-weight:bold;"><span class="cat-icon">🔥</span> Giảm giá</a></li>
+      </ul>
+      <div style="padding:14px;background:#fff8f8;border-top:1px solid #f0e0e0;font-size:12.5px;color:#666;">
+        <div style="margin-bottom:6px;"><span class="glyphicon glyphicon-phone-alt" style="color:#a00000;margin-right:6px;"></span><strong>Hotline:</strong> 0794 901 033</div>
+        <div><span class="glyphicon glyphicon-time" style="color:#a00000;margin-right:6px;"></span>8:00 - 22:00 mỗi ngày</div>
+      </div>
+    </aside>
+    <div class="products-area">
+      <div class="display-flex-custom">
+        <div class="col-custom-5">
+          <div class="panel panel-primary product-card" data-id="pk1" data-name="Bao Tay Bé Mềm" data-price="55000" data-img="IMAGE/pk1.jpg">
+            <div class="panel-heading">Bao Tay Bé Mềm</div>
+            <div class="product-img-box"><img src="IMAGE/pk1.jpg" alt="Bao Tay Bé Mềm" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">55.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-danger product-card" data-id="pk2" data-name="Yếm Dú Xinh" data-price="75000" data-img="IMAGE/pk2.jpg">
+            <div class="panel-heading">Yếm Dú Xinh</div>
+            <div class="product-img-box"><img src="IMAGE/pk2.jpg" alt="Yếm Dú Xinh" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">75.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-success product-card" data-id="pk3" data-name="Mũ Hồng Bé Yêu" data-price="89000" data-img="IMAGE/pk3.jpg">
+            <div class="panel-heading">Mũ Hồng Bé Yêu</div>
+            <div class="product-img-box"><img src="IMAGE/pk3.jpg" alt="Mũ Hồng Bé Yêu" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">89.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-warning product-card" data-id="pk4" data-name="Mũ Gấu Tai Thỏ" data-price="95000" data-img="IMAGE/pk4.jpg">
+            <div class="panel-heading">Mũ Gấu Tai Thỏ</div>
+            <div class="product-img-box"><img src="IMAGE/pk4.jpg" alt="Mũ Gấu Tai Thỏ" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">95.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-info product-card" data-id="pk5" data-name="Bao Tay Len" data-price="59000" data-img="IMAGE/pk5.jpg">
+            <div class="panel-heading">Bao Tay Len</div>
+            <div class="product-img-box"><img src="IMAGE/pk5.jpg" alt="Bao Tay Len" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">59.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-primary product-card" data-id="pk6" data-name="Mũ Len Mùa Đông" data-price="79000" data-img="IMAGE/pk6.jpg">
+            <div class="panel-heading">Mũ Len Mùa Đông</div>
+            <div class="product-img-box"><img src="IMAGE/pk6.jpg" alt="Mũ Len Mùa Đông" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">79.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-danger product-card" data-id="pk7" data-name="Tất Bé Sơ Sinh" data-price="45000" data-img="IMAGE/pk7.jpg">
+            <div class="panel-heading">Tất Bé Sơ Sinh</div>
+            <div class="product-img-box"><img src="IMAGE/pk7.jpg" alt="Tất Bé Sơ Sinh" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">45.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-success product-card" data-id="pk8" data-name="Phụ Kiện Bộ 3" data-price="129000" data-img="IMAGE/pk8.jpg">
+            <div class="panel-heading">Phụ Kiện Bộ 3</div>
+            <div class="product-img-box"><img src="IMAGE/pk8.jpg" alt="Phụ Kiện Bộ 3" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">129.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-warning product-card" data-id="pk9" data-name="Yếm Dú Cotton" data-price="72000" data-img="IMAGE/pk9.jpg">
+            <div class="panel-heading">Yếm Dú Cotton</div>
+            <div class="product-img-box"><img src="IMAGE/pk9.jpg" alt="Yếm Dú Cotton" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">72.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-info product-card" data-id="pk10" data-name="Bộ Phụ Kiện Baby" data-price="145000" data-img="IMAGE/pk10.jpg">
+            <div class="panel-heading">Bộ Phụ Kiện Baby</div>
+            <div class="product-img-box"><img src="IMAGE/pk10.jpg" alt="Bộ Phụ Kiện Baby" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">145.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+      <div class="col-custom-5">
+          <div class="panel panel-primary product-card" data-id="pk11" data-name="Nơ Tóc Bé Gái" data-price="35000" data-img="IMAGE/pk11.jpg">
+            <div class="panel-heading">Nơ Tóc Bé Gái</div>
+            <div class="product-img-box"><img src="IMAGE/pk11.jpg" alt="Nơ Tóc Bé Gái" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">35.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-danger product-card" data-id="pk12" data-name="Dây Buộc Tóc Baby" data-price="29000" data-img="IMAGE/pk12.jpg">
+            <div class="panel-heading">Dây Buộc Tóc Baby</div>
+            <div class="product-img-box"><img src="IMAGE/pk12.jpg" alt="Dây Buộc Tóc Baby" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">29.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-success product-card" data-id="pk13" data-name="Bao Chân Bé Sơ Sinh" data-price="49000" data-img="IMAGE/pk13.jpg">
+            <div class="panel-heading">Bao Chân Bé Sơ Sinh</div>
+            <div class="product-img-box"><img src="IMAGE/pk13.jpg" alt="Bao Chân Bé Sơ Sinh" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">49.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-warning product-card" data-id="pk14" data-name="Khăn Yếm Thêu Hoa" data-price="65000" data-img="IMAGE/pk14.jpg">
+            <div class="panel-heading">Khăn Yếm Thêu Hoa</div>
+            <div class="product-img-box"><img src="IMAGE/pk14.jpg" alt="Khăn Yếm Thêu Hoa" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">65.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-custom-5">
+          <div class="panel panel-info product-card" data-id="pk15" data-name="Bộ Phụ Kiện Tổng Hợp" data-price="155000" data-img="IMAGE/pk15.jpg">
+            <div class="panel-heading">Bộ Phụ Kiện Tổng Hợp</div>
+            <div class="product-img-box"><img src="IMAGE/pk15.jpg" alt="Bộ Phụ Kiện Tổng Hợp" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+            <div class="panel-footer text-center">
+              <p class="price">155.000đ</p>
+              <div class="cart-box">
+                <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                <input type="text" class="qty-input" value="1" readonly>
+                <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+              <button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-4">
+        <strong>BABY STORE</strong>
+        <p style="font-size:13px;margin-top:8px;">Quần áo, phụ kiện cho trẻ em chất lượng cao.</p>
+      </div>
+      <div class="col-sm-4">
+        <strong>Liên kết</strong>
+        <ul style="list-style:none;padding:0;margin-top:8px;font-size:13px;">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="product.html">Sản phẩm</a></li>
+          <li><a href="Sale.html">Giảm giá</a></li>
+          <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-4">
+        <strong>Liên hệ</strong>
+        <p style="font-size:13px;margin-top:8px;">
+          📍 123 Đường ABC, Quận 1, TP.HCM<br>
+          📞 0794 901 033<br>
+          ✉️ support@babystore.vn
+        </p>
+      </div>
+    </div>
+    <hr style="border-color:#444;">
+    <p style="margin:0;font-size:12px;">&copy; 2024 BABY STORE - Tất cả quyền được bảo lưu.</p>
+  </div>
+</footer>
+<script src="common.js"></script>
+<script>
+  function changeQty(btn, delta) {
+    var input = btn.parentNode.querySelector('.qty-input');
+    var v = parseInt(input.value) || 1;
+    if (v + delta >= 1) input.value = v + delta;
+  }
+</script>
+</body>
+</html>

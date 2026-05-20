@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đơn mua - BABY STORE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="style/style.css">
+  <style>
+    .page { width: 92%; max-width: 1200px; margin: 28px auto; }
+    .tabs {
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      overflow-x: auto;
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .tab-btn {
+      border: none;
+      background: white;
+      padding: 16px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      font-weight: bold;
+    }
+    .tab-btn:hover { color: #d00000; }
+    .tab-btn.active { color: #d00000; border-bottom-color: #a00000; }
+    .tab-count { color: #d00000; font-weight: bold; }
+    .order-card {
+      background: white;
+      margin-top: 14px;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid #eee;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .shop-name { font-weight: bold; color: #a00000; font-size: 16px; }
+    .order-status { color: #ff3b1f; text-transform: uppercase; font-size: 13px; font-weight: bold; }
+    .order-info {
+      padding: 10px 24px;
+      color: #666;
+      font-size: 13.5px;
+      line-height: 1.8;
+      border-bottom: 1px solid #eee;
+      background: #fffafa;
+    }
+    .product-row {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid #eee;
+      gap: 14px;
+    }
+    .product-img {
+      width: 85px; height: 85px;
+      object-fit: cover;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .product-detail { flex: 1; }
+    .product-name { font-size: 15px; margin-bottom: 6px; font-weight: bold; }
+    .product-qty { color: #555; font-size: 13px; }
+    .product-price { min-width: 110px; text-align: right; color: #d00000; font-weight: bold; }
+    .order-total {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      border-bottom: 1px solid #eee;
+    }
+    .total-money { font-size: 24px; color: #d00000; font-weight: bold; }
+    .order-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 16px 24px;
+      flex-wrap: wrap;
+    }
+    .btn-order {
+      min-width: 140px;
+      padding: 10px 16px;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      font-size: 13px;
+      border-radius: 4px;
+    }
+    .btn-order:hover { background: #f8f8f8; }
+    .btn-order-main { background: #a00000; color: white; border-color: #a00000; }
+    .btn-order-main:hover { background: #c40000; }
+    .btn-order-cancel { color: #a00000; border-color: #a00000; }
+    .btn-order-disabled { background: #e5e5e5; color: #aaa; cursor: not-allowed; }
+    .empty-box {
+      background: white;
+      text-align: center;
+      padding: 60px 20px;
+      color: #888;
+      font-size: 17px;
+      margin-top: 14px;
+      border: 2px dashed #ccc;
+      border-radius: 6px;
+    }
+    /* Search result banner */
+    .search-result-bar {
+      background: #fff8f8;
+      border: 1px solid #ffd0d0;
+      border-radius: 6px;
+      padding: 12px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .search-result-bar span { color: #a00000; font-weight: bold; }
+    @media (max-width: 768px) {
+      .page { width: 96%; }
+      .tabs { justify-content: flex-start; }
+      .product-row { flex-wrap: wrap; }
+      .product-price { min-width: 80px; font-size: 13px; }
+      .order-total, .order-actions { justify-content: center; }
+      .btn-order { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== BANNER - giống trang chủ ====== -->
+<div class="jumbotron" style="background-image:url('IMAGE/banner1.jpg'); padding:45px 15px;">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Quản lý đơn mua của bạn</p>
+  </div>
+</div>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" aria-expanded="false" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-icon">🧸</span>
+        <span class="brand-text">
+          <span class="brand-main">BabyStore</span>
+          <span class="brand-sub">Thời trang trẻ em</span>
+        </span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="product.html">Sản phẩm</a></li>
+        <li><a href="Sale.html">Giảm giá</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            Danh Mục <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html?cat=ao-so-sinh">👶 Áo sơ sinh</a></li>
+            <li><a href="index.html?cat=quan-ao-be-trai">👦 Quần áo bé trai</a></li>
+            <li><a href="index.html?cat=quan-ao-be-gai">👧 Quần áo bé gái</a></li>
+            <li><a href="index.html?cat=bo-do">🎀 Bộ đồ</a></li>
+            <li><a href="index.html?cat=mu-non">🧢 Mũ nón</a></li>
+            <li><a href="index.html?cat=yem-du">🎽 Yếm dú</a></li>
+            <li><a href="index.html?cat=ao-khoac">🧥 Áo khoác</a></li>
+            <li><a href="index.html?cat=phu-kien">🧸 Phụ kiện</a></li>
+            <li class="divider"></li>
+            <li><a href="Sale.html">🔥 Giảm giá hot</a></li>
+          </ul>
+        </li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+
+      <ul class="nav navbar-nav navbar-right">
+        <!-- Tìm kiếm đơn hàng -->
+        <li>
+          <form class="navbar-form search-order-form" id="order-search-form">
+            <div class="input-group">
+              <input type="text" id="order-search-input" class="form-control" placeholder="Tìm đơn hàng...">
+              <span class="input-group-btn">
+                <button type="submit" class="btn-search-order">
+                  <span class="glyphicon glyphicon-search"></span>
+                </button>
+              </span>
+            </div>
+          </form>
+        </li>
+        <!-- Giỏ hàng -->
+        <li>
+          <a href="giohang.html">
+            <span class="glyphicon glyphicon-shopping-cart"></span>
+            Giỏ hàng <span class="badge" id="cart-count">0</span>
+          </a>
+        </li>
+        <!-- Đơn mua -->
+        <li class="active"><a href="donhang.html"><span class="glyphicon glyphicon-list-alt"></span> Đơn mua</a></li>
+        <!-- Tài khoản -->
+        <li class="dropdown account-box">
+          <a href="#" id="account-name" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span> Tài Khoản <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu" id="account-menu">
+            <li><a href="Login.sign/login.html"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+            <li><a href="Login.sign/register.html"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== ĐƠN MUA CONTENT ====== -->
+<div class="page">
+
+  <!-- Tabs lọc trạng thái -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterOrders('all', this)">Tất cả <span id="all-count" class="tab-count"></span></button>
+    <button class="tab-btn" onclick="filterOrders('Chờ thanh toán', this)">Chờ thanh toán <span id="pending-count" class="tab-count"></span></button>
+    <button class="tab-btn" onclick="filterOrders('Vận chuyển', this)">Vận chuyển <span id="shipping-count" class="tab-count"></span></button>
+    <button class="tab-btn" onclick="filterOrders('Chờ giao hàng', this)">Chờ giao hàng <span id="delivery-count" class="tab-count"></span></button>
+    <button class="tab-btn" onclick="filterOrders('Hoàn thành', this)">Hoàn thành <span id="done-count" class="tab-count"></span></button>
+    <button class="tab-btn" onclick="filterOrders('Đã hủy', this)">Đã hủy <span id="cancel-count" class="tab-count"></span></button>
+    <button class="tab-btn" onclick="filterOrders('Trả hàng/Hoàn tiền', this)">Trả hàng/Hoàn tiền <span id="refund-count" class="tab-count"></span></button>
+  </div>
+
+  <!-- Kết quả tìm kiếm -->
+  <div id="search-result-bar" style="display:none;" class="search-result-bar">
+    <div>🔍 Đang hiển thị kết quả tìm kiếm cho: <span id="search-keyword-display"></span></div>
+    <button onclick="clearSearch()" class="btn-order">✕ Xóa bộ lọc</button>
+  </div>
+
+  <!-- Danh sách đơn hàng -->
+  <div id="orders-list"></div>
+
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="container">
+    <p style="margin:0;">&copy; 2024 <strong>BABY STORE</strong> - Quần áo, phụ kiện cho trẻ em</p>
+    <p style="margin:6px 0 0;font-size:12px;">
+      <a href="index.html">Trang chủ</a> &nbsp;|&nbsp;
+      <a href="giohang.html">Giỏ hàng</a> &nbsp;|&nbsp;
+      <a href="lienhe.html">Liên hệ</a>
+    </p>
+  </div>
+</footer>
+
+<script src="common.js"></script>
+<script>
+  var currentFilter = "all";
+  var searchMode = false;
+  var searchKeyword = "";
+
+  function formatMoney(number) {
+    return Number(number).toLocaleString("vi-VN") + "đ";
+  }
+
+  function loadAccountInfo() {
+    var isLogin = localStorage.getItem("isLogin");
+    if (!isLogin || isLogin !== "true") {
+      window.location.href = "Login.sign/login.html";
+    }
+  }
+
+  function getCurrentEmail() {
+    return (localStorage.getItem("loginEmail") || "").toLowerCase();
+  }
+
+  function getOrders() {
+    var allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+    var myEmail = getCurrentEmail();
+    // Lọc đơn hàng theo email tài khoản đang đăng nhập
+    if (!myEmail) return allOrders;
+    return allOrders.filter(function(o) {
+      return !o.email || o.email.toLowerCase() === myEmail;
+    });
+  }
+
+  function getAllOrdersRaw() {
+    return JSON.parse(localStorage.getItem("orders")) || [];
+  }
+
+  function saveOrders(orders) {
+    // Khi lưu, cần merge lại với đơn của tài khoản khác
+    var myEmail = getCurrentEmail();
+    var allOrders = getAllOrdersRaw();
+    // Xóa đơn của tài khoản hiện tại
+    var otherOrders = allOrders.filter(function(o) {
+      return o.email && myEmail && o.email.toLowerCase() !== myEmail;
+    });
+    // Gộp lại
+    localStorage.setItem("orders", JSON.stringify(otherOrders.concat(orders)));
+  }
+
+  function convertStatus(status) {
+    if (!status || status === "Đã đặt hàng") return "Chờ thanh toán";
+    return status;
+  }
+
+  function countOrdersByStatus(statusName) {
+    var orders = getOrders();
+    return orders.filter(function(o) {
+      return statusName === "all" || convertStatus(o.status) === statusName;
+    }).length;
+  }
+
+  function updateOrderCounts() {
+    ["all","pending","shipping","delivery","done","cancel","refund"].forEach(function(key, i) {
+      var statuses = ["all","Chờ thanh toán","Vận chuyển","Chờ giao hàng","Hoàn thành","Đã hủy","Trả hàng/Hoàn tiền"];
+      var el = document.getElementById(key + "-count");
+      if (el) {
+        var c = countOrdersByStatus(statuses[i]);
+        el.innerHTML = c > 0 ? "(" + c + ")" : "";
+      }
+    });
+  }
+
+  function filterOrders(status, button) {
+    currentFilter = status;
+    searchMode = false;
+    var bar = document.getElementById("search-result-bar");
+    if (bar) bar.style.display = "none";
+
+    document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+    button.classList.add("active");
+    renderOrders();
+  }
+
+  function clearSearch() {
+    searchMode = false;
+    var bar = document.getElementById("search-result-bar");
+    if (bar) bar.style.display = "none";
+    renderOrders();
+  }
+
+  function renderOrders() {
+    var allOrders = getOrders();
+    var list = document.getElementById("orders-list");
+    updateOrderCounts();
+
+    var orders;
+    if (searchMode && searchKeyword) {
+      var kw = searchKeyword.toLowerCase();
+      orders = allOrders.filter(function(o) {
+        return JSON.stringify(o).toLowerCase().indexOf(kw) !== -1;
+      });
+    } else {
+      orders = allOrders;
+    }
+
+    if (orders.length === 0) {
+      list.innerHTML = '<div class="empty-box"><span class="glyphicon glyphicon-inbox" style="font-size:48px;display:block;margin-bottom:16px;color:#ddd;"></span>Không có đơn hàng nào.</div>';
+      return;
+    }
+
+    var html = "";
+    var hasOrder = false;
+
+    for (var i = orders.length - 1; i >= 0; i--) {
+      var order = orders[i];
+      var status = convertStatus(order.status);
+
+      if (!searchMode && currentFilter !== "all" && status !== currentFilter) continue;
+
+      hasOrder = true;
+
+      html += '<div class="order-card">';
+      html += '<div class="order-top">';
+      html += '<div class="shop-name"><span class="glyphicon glyphicon-shopping-bag"></span> BABY STORE &nbsp;|&nbsp; <small>Mã: ' + order.id + '</small></div>';
+      html += '<div class="order-status"><span class="glyphicon glyphicon-tag"></span> ' + status + '</div>';
+      html += '</div>';
+
+      html += '<div class="order-info">';
+      html += '<b>Ngày đặt:</b> ' + order.createdAt + ' &nbsp;|&nbsp; ';
+      html += '<b>Người nhận:</b> ' + (order.user || "Khách hàng") + ' - ' + (order.phone || "Chưa có SĐT") + '<br>';
+      html += '<b>Địa chỉ:</b> ' + (order.address || "Chưa có địa chỉ") + ' &nbsp;|&nbsp; ';
+      html += '<b>Thanh toán:</b> ' + (order.payment || "Thanh toán khi nhận hàng");
+      html += '</div>';
+
+      if (order.items && order.items.length > 0) {
+        for (var j = 0; j < order.items.length; j++) {
+          var item = order.items[j];
+          var itemTotal = Number(item.price) * Number(item.qty);
+          html += '<div class="product-row">';
+          html += '<img class="product-img" src="' + item.img + '" alt="" onerror="this.src=\'https://via.placeholder.com/85\'">';
+          html += '<div class="product-detail"><div class="product-name">' + item.name + '</div><div class="product-qty">x' + item.qty + '</div></div>';
+          html += '<div class="product-price">' + formatMoney(itemTotal) + '</div>';
+          html += '</div>';
+        }
+      }
+
+      html += '<div class="order-total"><span>Tổng tiền:</span><span class="total-money">' + formatMoney(order.finalTotal || 0) + '</span></div>';
+      html += '<div class="order-actions">' + getActionButtons(order.id, status) + '</div>';
+      html += '</div>';
+    }
+
+    if (!hasOrder) {
+      list.innerHTML = '<div class="empty-box">Không có đơn hàng trong mục này.</div>';
+      return;
+    }
+
+    list.innerHTML = html;
+  }
+
+  function getActionButtons(orderId, status) {
+    var html = "";
+    if (status === "Chờ thanh toán") {
+      html += '<button class="btn-order btn-order-disabled">Chờ xác nhận</button>';
+      html += '<a href="lienhe.html" class="btn-order">Liên hệ Shop</a>';
+      html += '<button class="btn-order btn-order-cancel" onclick="cancelOrder(\'' + orderId + '\')">Hủy đơn</button>';
+    } else if (status === "Vận chuyển") {
+      html += '<button class="btn-order btn-order-disabled">Đang vận chuyển</button>';
+      html += '<a href="lienhe.html" class="btn-order">Liên hệ Shop</a>';
+    } else if (status === "Chờ giao hàng") {
+      html += '<button class="btn-order btn-order-main" onclick="completeOrder(\'' + orderId + '\')">Đã nhận hàng</button>';
+      html += '<a href="lienhe.html" class="btn-order">Liên hệ Shop</a>';
+    } else if (status === "Hoàn thành") {
+      html += '<a href="index.html" class="btn-order btn-order-main">Mua lại</a>';
+      html += '<a href="lienhe.html" class="btn-order">Liên hệ Shop</a>';
+    } else if (status === "Đã hủy") {
+      html += '<a href="index.html" class="btn-order btn-order-main">Mua lại</a>';
+    } else {
+      html += '<a href="lienhe.html" class="btn-order">Liên hệ Shop</a>';
+    }
+    return html;
+  }
+
+  function cancelOrder(orderId) {
+    showConfirm('Bạn có chắc muốn <strong>hủy đơn hàng</strong> này không?', function() {
+      var orders = getOrders();
+      for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === orderId) { orders[i].status = "Đã hủy"; break; }
+      }
+      saveOrders(orders);
+      updateOrderCounts();
+      renderOrders();
+      showToast('Đã hủy đơn hàng thành công.', 'info', 2500);
+    });
+  }
+
+  function completeOrder(orderId) {
+    var orders = getOrders();
+    for (var i = 0; i < orders.length; i++) {
+      if (orders[i].id === orderId) { orders[i].status = "Hoàn thành"; break; }
+    }
+    saveOrders(orders);
+    updateOrderCounts();
+    renderOrders();
+  }
+
+  // Xử lý tìm kiếm từ URL
+  window.addEventListener("load", function() {
+    var params = new URLSearchParams(window.location.search);
+    var kw = params.get("search");
+    if (kw) {
+      searchMode = true;
+      searchKeyword = kw;
+      var bar = document.getElementById("search-result-bar");
+      var kwDisplay = document.getElementById("search-keyword-display");
+      if (bar) bar.style.display = "flex";
+      if (kwDisplay) kwDisplay.innerHTML = '"' + kw + '"';
+    }
+    loadAccountInfo();
+    updateOrderCounts();
+    renderOrders();
+  });
+</script>
+</body>
+</html>

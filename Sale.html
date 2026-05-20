@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BABY STORE - Flash Sale</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="style/style.css">
+  <style>
+    .navbar{margin-bottom:0;border-radius:0;}
+    .jumbotron{margin-bottom:0;background-image:url('IMAGE/banner1.jpg');background-size:cover;}
+    .jumbotron h1{color:#fff;text-shadow:1px 1px 4px #000;}
+    .jumbotron p{color:#fff;text-shadow:1px 1px 2px #000;}
+    footer{margin-top:30px;}
+    .logo-img{height:42px;width:auto;margin:4px 0;}
+    .flash-title{text-align:center;margin:30px 0 5px;font-size:26px;font-weight:bold;letter-spacing:2px;color:#d0021b;}
+    .flash-sub{text-align:center;color:#555;margin-bottom:15px;font-size:15px;}
+    .display-flex-custom{display:flex;flex-wrap:wrap;margin:0;padding:0 10px;}
+    @media(min-width:992px){.col-custom-5{width:20%;padding:0 6px;}}
+    @media(max-width:991px) and (min-width:600px){.col-custom-5{width:33.33%;padding:0 6px;}}
+    @media(max-width:599px){.col-custom-5{width:50%;padding:0 5px;}}
+    .product-card{border-radius:2px;margin-bottom:20px;border:1px solid #ddd;background:#fff;position:relative;}
+    .product-card .panel-heading{height:44px;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;}
+    .product-img-box{height:200px;display:flex;align-items:center;justify-content:center;padding:10px;background:#fff;}
+    .product-img-box img{max-height:185px;width:auto;max-width:100%;}
+    .panel-footer{background:#fff!important;border-top:1px solid #eee!important;padding:12px 10px!important;}
+    .price-old{color:#999;text-decoration:line-through;font-size:13px;text-align:center;}
+    .price{color:#d0021b;font-weight:bold;font-size:18px;margin-bottom:8px;text-align:center;}
+    .sale-badge{position:absolute;top:8px;right:8px;background:#d0021b;color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;}
+    .cart-box{display:flex;justify-content:center;margin-bottom:8px;}
+    .qty-btn{width:28px;height:28px;border:1px solid #ccc;background:#fff;font-size:16px;font-weight:bold;cursor:pointer;}
+    .qty-btn:hover{background:#f0f0f0;}
+    .qty-input{width:40px;height:28px;text-align:center;border:1px solid #ccc;border-left:none;border-right:none;font-size:13px;}
+    .btn-add-cart{width:100%;background:#fff;color:#d0021b;border:1.5px solid #d0021b;font-weight:bold;padding:7px;margin-bottom:5px;font-size:12px;cursor:pointer;}
+    .btn-add-cart:hover{background:#fff0f0;}
+    .btn-buy-now{width:100%;background:#d0021b;color:#fff;border:none;font-weight:bold;padding:9px;font-size:12px;cursor:pointer;}
+    .btn-buy-now:hover{background:#a00216;}
+  </style>
+</head>
+<body>
+<div class="jumbotron">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Quần áo, phụ kiện cho trẻ em.</p>
+  </div>
+</div>
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" aria-expanded="false" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-icon">🧸</span>
+        <span class="brand-text">
+          <span class="brand-main">BabyStore</span>
+          <span class="brand-sub">Thời trang trẻ em</span>
+        </span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="nav navbar-nav">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="product.html">Sản Phẩm</a></li>
+        <li class="active"><a href="Sale.html">Giảm giá</a></li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+          <form class="navbar-form search-order-form" id="order-search-form">
+            <div class="input-group">
+              <input type="text" id="order-search-input" class="form-control" placeholder="Tìm đơn hàng...">
+              <span class="input-group-btn"><button type="submit" class="btn-search-order"><span class="glyphicon glyphicon-search"></span></button></span>
+            </div>
+          </form>
+        </li>
+        <li><a href="giohang.html"><span class="glyphicon glyphicon-shopping-cart"></span> Giỏ hàng <span class="badge" id="cart-count">0</span></a></li>
+        <li class="dropdown account-box">
+          <a href="#" id="account-name" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span> Tài Khoản <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu" id="account-menu">
+            <li><a href="Login.sign/login.html"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+            <li><a href="Login.sign/register.html"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<h2 class="flash-title">🔥 FLASH SALE</h2>
+<p class="flash-sub">Ưu đãi giảm đến 50% — Số lượng có hạn!</p>
+<div class="container-fluid" style="padding:0 15px;">
+  <div class="page-with-sidebar">
+    <aside class="sidebar-category">
+      <div class="sidebar-title">
+        <span><span class="glyphicon glyphicon-th-list"></span> DANH MỤC</span>
+        <button id="sidebar-toggle-btn" title="Thu gọn danh mục"><span class="glyphicon glyphicon-chevron-left"></span></button>
+      </div>
+      <ul>
+        <li><a href="index.html"><span class="cat-icon">🛍️</span> Tất cả sản phẩm</a></li>
+        <li><a href="cat-ao-so-sinh.html"><span class="cat-icon">👶</span> Áo sơ sinh</a></li>
+        <li><a href="cat-quan-ao-be-trai.html"><span class="cat-icon">👦</span> Quần áo bé trai</a></li>
+        <li><a href="cat-quan-ao-be-gai.html"><span class="cat-icon">👧</span> Quần áo bé gái</a></li>
+        <li><a href="cat-bo-do.html"><span class="cat-icon">🎀</span> Bộ đồ trẻ em</a></li>
+        <li><a href="cat-mu-non.html"><span class="cat-icon">🧢</span> Mũ nón</a></li>
+        <li><a href="cat-yem-du.html"><span class="cat-icon">🎽</span> Yếm dú</a></li>
+        <li><a href="cat-ao-khoac.html"><span class="cat-icon">🧥</span> Áo khoác</a></li>
+        <li><a href="cat-phu-kien.html"><span class="cat-icon">🧸</span> Phụ kiện</a></li>
+        <li><a href="Sale.html" style="color:#a00000;font-weight:bold;"><span class="cat-icon">🔥</span> Giảm giá</a></li>
+      </ul>
+      <div style="padding:14px;background:#fff8f8;border-top:1px solid #f0e0e0;font-size:12.5px;color:#666;">
+        <div style="margin-bottom:6px;"><span class="glyphicon glyphicon-phone-alt" style="color:#a00000;margin-right:6px;"></span><strong>Hotline:</strong> 0794 901 033</div>
+        <div><span class="glyphicon glyphicon-time" style="color:#a00000;margin-right:6px;"></span>8:00 - 22:00 mỗi ngày</div>
+      </div>
+    </aside>
+    <div class="products-area">
+      <div class="display-flex-custom">
+    <div class="col-custom-5"><div class="panel panel-primary product-card" data-id="s1" data-name="Bé Ngoan Cotton" data-price="125000" data-img="IMAGE/s1.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Bé Ngoan Cotton</div><div class="product-img-box"><img src="IMAGE/s1.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">250,000đ</p><p class="price">125,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-danger product-card" data-id="s2" data-name="Kẹo Sữa Xinh Xắn" data-price="100000" data-img="IMAGE/s2.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Kẹo Sữa Xinh Xắn</div><div class="product-img-box"><img src="IMAGE/s2.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">200,000đ</p><p class="price">100,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-success product-card" data-id="s3" data-name="Mơ Màng Pastel" data-price="85000" data-img="IMAGE/s3.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Mơ Màng Pastel</div><div class="product-img-box"><img src="IMAGE/s3.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">170,000đ</p><p class="price">85,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-warning product-card" data-id="s4" data-name="Thiên Thần Bé Nhỏ" data-price="150000" data-img="IMAGE/s4.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Thiên Thần Bé Nhỏ</div><div class="product-img-box"><img src="IMAGE/s4.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">300,000đ</p><p class="price">150,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-info product-card" data-id="s5" data-name="Gấu Bông Êm Ái" data-price="80000" data-img="IMAGE/s5.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Gấu Bông Êm Ái</div><div class="product-img-box"><img src="IMAGE/s5.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">160,000đ</p><p class="price">80,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-primary product-card" data-id="s6" data-name="Ngọt Ngào Tuổi Thơ" data-price="90000" data-img="IMAGE/s6.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Ngọt Ngào Tuổi Thơ</div><div class="product-img-box"><img src="IMAGE/s6.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">180,000đ</p><p class="price">90,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-danger product-card" data-id="s7" data-name="Hồng Phấn Dịu Dàng" data-price="75000" data-img="IMAGE/s7.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Hồng Phấn Dịu Dàng</div><div class="product-img-box"><img src="IMAGE/s7.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">150,000đ</p><p class="price">75,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-success product-card" data-id="s8" data-name="Mây Trắng Bé Yêu" data-price="95000" data-img="IMAGE/s8.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Mây Trắng Bé Yêu</div><div class="product-img-box"><img src="IMAGE/s8.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">190,000đ</p><p class="price">95,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-warning product-card" data-id="s9" data-name="Nắng Vàng Tuổi Thơ" data-price="85000" data-img="IMAGE/s9.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Nắng Vàng Tuổi Thơ</div><div class="product-img-box"><img src="IMAGE/s9.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">170,000đ</p><p class="price">85,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-info product-card" data-id="s10" data-name="Thỏ Bông Xinh Xắn" data-price="70000" data-img="IMAGE/s10.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Thỏ Bông Xinh Xắn</div><div class="product-img-box"><img src="IMAGE/s10.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">140,000đ</p><p class="price">70,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-primary product-card" data-id="s11" data-name="Bé Xinh Áo Khoác" data-price="110000" data-img="IMAGE/s11.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Bé Xinh Áo Khoác</div><div class="product-img-box"><img src="IMAGE/s11.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">220,000đ</p><p class="price">110,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-danger product-card" data-id="s12" data-name="Mũ Hồng Dễ Thương" data-price="45000" data-img="IMAGE/s12.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Mũ Hồng Dễ Thương</div><div class="product-img-box"><img src="IMAGE/s12.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">89,000đ</p><p class="price">45,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-success product-card" data-id="s13" data-name="Mũ Gấu Ngộ Nghĩnh" data-price="48000" data-img="IMAGE/s13.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Mũ Gấu Ngộ Nghĩnh</div><div class="product-img-box"><img src="IMAGE/s13.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">95,000đ</p><p class="price">48,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-warning product-card" data-id="s14" data-name="Yếm Dú Xinh Xắn" data-price="38000" data-img="IMAGE/s14.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Yếm Dú Xinh Xắn</div><div class="product-img-box"><img src="IMAGE/s14.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">75,000đ</p><p class="price">38,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+    <div class="col-custom-5"><div class="panel panel-info product-card" data-id="s15" data-name="Bao Tay Bé Yêu" data-price="29000" data-img="IMAGE/s15.jpg"><div class="sale-badge">-50%</div><div class="panel-heading">Bao Tay Bé Yêu</div><div class="product-img-box"><img src="IMAGE/s15.jpg" alt="" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div><div class="panel-footer text-center"><p class="price-old">58,000đ</p><p class="price">29,000đ</p><div class="cart-box"><button class="qty-btn" onclick="changeQty(this,-1)">−</button><input type="text" class="qty-input" value="1" readonly><button class="qty-btn" onclick="changeQty(this,1)">+</button></div><button class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button><button class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-4">
+        <strong>BABY STORE</strong>
+        <p style="font-size:13px;margin-top:8px;">Quần áo, phụ kiện cho trẻ em chất lượng cao.</p>
+      </div>
+      <div class="col-sm-4">
+        <strong>Liên kết</strong>
+        <ul style="list-style:none;padding:0;margin-top:8px;font-size:13px;">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="product.html">Sản phẩm</a></li>
+          <li><a href="Sale.html">Giảm giá</a></li>
+          <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-4">
+        <strong>Liên hệ</strong>
+        <p style="font-size:13px;margin-top:8px;">
+          📍 123 Đường ABC, Quận 1, TP.HCM<br>
+          📞 0794 901 033<br>
+          ✉️ support@babystore.vn
+        </p>
+      </div>
+    </div>
+    <hr style="border-color:#444;">
+    <p style="margin:0;font-size:12px;">&copy; 2024 BABY STORE - Tất cả quyền được bảo lưu.</p>
+  </div>
+</footer>
+
+<script src="common.js"></script>
+<script>
+  function changeQty(btn, delta) {
+    var input = btn.parentNode.querySelector('.qty-input');
+    var v = parseInt(input.value) || 1;
+    if (v + delta >= 1) input.value = v + delta;
+  }
+</script>
+</body>
+</html>

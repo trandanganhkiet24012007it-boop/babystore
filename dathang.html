@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt hàng - BABY STORE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="common.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .header {
+            background: #ffe3ee;
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 42px;
+            letter-spacing: 4px;
+            color: #333;
+        }
+
+        .header p {
+            margin-top: 10px;
+            font-size: 17px;
+        }
+
+        .navbar {
+            background: #222;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .navbar a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 18px 14px;
+            display: inline-block;
+        }
+
+        .navbar a:hover,
+        .navbar .active {
+            background: #000;
+            color: #fff;
+        }
+
+        .cart-count {
+            background: #777;
+            color: #fff;
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        .page {
+            width: 92%;
+            max-width: 1200px;
+            margin: 25px auto;
+        }
+
+        .box {
+            background: white;
+            margin-bottom: 15px;
+            padding: 25px 30px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+
+        .box-title {
+            font-size: 20px;
+            color: #a00000;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .address-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .address-title-row .box-title {
+            margin: 0;
+        }
+
+        .change-address-btn {
+            border: none;
+            background: #ffe3ee;
+            color: #a00000;
+            padding: 9px 18px;
+            border-radius: 3px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .change-address-btn:hover {
+            background: #ffc8dc;
+        }
+
+        .address-row {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .address-name {
+            font-weight: bold;
+            min-width: 220px;
+        }
+
+        .address-text {
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .no-address {
+            color: #999;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            color: #777;
+            font-weight: normal;
+            padding: 15px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        td {
+            padding: 16px 10px;
+            border-bottom: 1px solid #f1f1f1;
+            vertical-align: middle;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .shop-row {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .note-ship {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            border-top: 1px solid #eee;
+        }
+
+        .note-area {
+            padding: 20px;
+            border-right: 1px solid #eee;
+        }
+
+        .note-area input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .shipping-area {
+            padding: 20px;
+            background: #fbfdff;
+        }
+
+        .ship-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .voucher-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-method {
+            color: #111;
+            font-weight: bold;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .summary-table {
+            width: 360px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 13px 0;
+            color: #666;
+        }
+
+        .summary-total {
+            font-size: 28px;
+            color: #a00000;
+            font-weight: bold;
+        }
+
+        .order-bottom {
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-order {
+            background: #a00000;
+            color: white;
+            border: none;
+            padding: 13px 75px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-order:hover {
+            background: #c40000;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #337ab7;
+            color: white;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 3px;
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 45px;
+            font-size: 20px;
+            background: white;
+            border: 1px dashed #ccc;
+        }
+
+        .footer {
+            background: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        /* POPUP ĐỊA CHỈ */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.45);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .address-modal {
+            background: white;
+            width: 560px;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .address-modal h2 {
+            margin: 0 0 20px;
+            font-size: 22px;
+            font-weight: normal;
+            color: #333;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row input {
+            width: 50%;
+        }
+
+        .address-modal input,
+        .address-modal textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 13px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .address-modal textarea {
+            height: 65px;
+            resize: none;
+        }
+
+        .address-modal input:focus,
+        .address-modal textarea:focus {
+            border-color: #ff6f9f;
+        }
+
+        .map-box {
+            height: 120px;
+            background: #f7f7f7;
+            background-image:
+                linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%);
+            background-size: 40px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .map-box button {
+            border: 1px solid #ddd;
+            background: white;
+            color: #aaa;
+            padding: 10px 18px;
+            cursor: pointer;
+        }
+
+        .label-address {
+            margin: 5px 0 10px;
+            color: #555;
+        }
+
+        .type-address {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .type-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 11px 20px;
+            cursor: pointer;
+        }
+
+        .type-btn.active {
+            border-color: #ff6f9f;
+            color: #a00000;
+            background: #fff0f5;
+        }
+
+        .default-address {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .default-address input {
+            width: auto;
+            margin: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .back-btn {
+            border: none;
+            background: white;
+            padding: 12px 25px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .done-btn {
+            border: none;
+            background: #ff6f9f;
+            color: white;
+            padding: 12px 35px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .done-btn:hover {
+            background: #e85083;
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px;
+            }
+
+            .page {
+                width: 96%;
+            }
+
+            .box {
+                padding: 18px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 750px;
+            }
+
+            .note-ship {
+                grid-template-columns: 1fr;
+            }
+
+            .note-area {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+
+            .summary-table {
+                width: 100%;
+            }
+
+            .btn-order {
+                width: 100%;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-row input {
+                width: 100%;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .back-btn,
+            .done-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>BABY STORE</h1>
+        <p>Xác nhận thông tin đặt hàng</p>
+    </div>
+
+    <div class="navbar">
+        <div>
+            <a href="index.html">Trang chủ</a>
+            <a href="giohang.html">Giỏ hàng</a>
+            <a href="dathang.html" class="active">Đặt hàng</a>
+            <a href="donhang.html">Đơn mua</a>
+        </div>
+
+        <div>
+            <a href="giohang.html">
+                Giỏ hàng <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="#" id="account-name">Tài khoản</a>
+        </div>
+    </div>
+
+    <div class="page">
+
+        <div class="box">
+            <div class="address-title-row">
+                <div class="box-title">Địa Chỉ Nhận Hàng</div>
+                <button type="button" class="change-address-btn" id="openAddressModal">
+                    Thay đổi
+                </button>
+            </div>
+
+            <div class="address-row">
+                <div class="address-name">
+                    <span id="customer-name">Khách hàng</span><br>
+                    <span id="customer-phone">Chưa có số điện thoại</span>
+                </div>
+
+                <div id="customer-email">
+                    Email: Chưa có email
+                </div>
+            </div>
+
+            <p id="customer-address-text" class="address-text no-address">
+                Chưa có địa chỉ nhận hàng
+            </p>
+        </div>
+
+        <div class="box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th class="text-right">Đơn giá</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-right">Thành tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody id="order-products"></tbody>
+            </table>
+
+            <div class="note-ship">
+                <div class="note-area">
+                    <label>Lời nhắn:</label>
+                    <input type="text" id="note" placeholder="Lưu ý cho người bán...">
+                </div>
+
+                <div class="shipping-area">
+                    <div class="ship-line">
+                        <b>Phương thức vận chuyển:</b>
+                        <span>Nhanh</span>
+                    </div>
+
+                    <div class="ship-line">
+                        <span>Nhận từ 2 - 4 ngày</span>
+                        <b id="shipping-money">22,000đ</b>
+                    </div>
+
+                    <p>Đơn hàng sẽ được đóng gói và giao đến địa chỉ bạn đã nhập.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="voucher-row">
+                <div class="box-title" style="margin:0;">BABY STORE Voucher</div>
+                <a href="#">Chọn Voucher</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="payment-row">
+                <div class="box-title" style="margin:0;">Phương thức thanh toán</div>
+                <div class="payment-method">Thanh toán khi nhận hàng</div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="summary">
+                <div class="summary-table">
+                    <div class="summary-line">
+                        <span>Tổng tiền hàng</span>
+                        <span id="product-total">0đ</span>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Tổng tiền phí vận chuyển</span>
+                        <span id="ship-total">22,000đ</span>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Tổng thanh toán</span>
+                        <span class="summary-total" id="final-total">0đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-bottom">
+                <div>
+                    Nhấn "Đặt hàng" đồng nghĩa với việc bạn xác nhận thông tin đơn hàng.
+                </div>
+
+                <button class="btn-order" onclick="placeOrder()">Đặt hàng</button>
+            </div>
+        </div>
+
+        <a href="giohang.html" class="btn-back">Quay lại giỏ hàng</a>
+
+    </div>
+
+    <!-- POPUP NHẬP ĐỊA CHỈ -->
+    <div class="modal-bg" id="addressModal">
+        <div class="address-modal">
+            <h2>Địa chỉ mới</h2>
+
+            <div class="form-row">
+                <input type="text" id="modalName" placeholder="Họ và tên">
+                <input type="tel" id="modalPhone" placeholder="Số điện thoại" maxlength="10">
+            </div>
+
+            <input type="text" id="modalProvince" placeholder="Tỉnh / Thành phố">
+            <input type="text" id="modalDistrict" placeholder="Quận / Huyện">
+            <input type="text" id="modalWard" placeholder="Phường / Xã">
+
+            <textarea id="modalDetail" placeholder="Địa chỉ cụ thể"></textarea>
+
+            <div class="map-box">
+                <button type="button">+ Thêm vị trí</button>
+            </div>
+
+            <p class="label-address">Loại địa chỉ:</p>
+
+            <div class="type-address">
+                <button type="button" class="type-btn active" data-type="Nhà Riêng">Nhà Riêng</button>
+                <button type="button" class="type-btn" data-type="Văn Phòng">Văn Phòng</button>
+            </div>
+
+            <label class="default-address">
+                <input type="checkbox" id="defaultAddress">
+                Đặt làm địa chỉ mặc định
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="back-btn" id="closeAddressModal">Trở Lại</button>
+                <button type="button" class="done-btn" id="saveAddress">Hoàn thành</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        BABY STORE - Quần áo, phụ kiện cho trẻ em
+    </div>
+
+    <script>
+        var SHIPPING_FEE = 22000;
+        var selectedAddressType = localStorage.getItem("addressType") || "Nhà Riêng";
+
+        var IMG_PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="65" height="65"><rect width="65" height="65" fill="#f5f5f5" rx="4"/><rect x="14" y="18" width="37" height="29" rx="3" fill="#e0e0e0"/><circle cx="32" cy="29" r="6" fill="#c0c0c0"/><polygon points="14,47 26,34 34,43 42,33 51,47" fill="#d0d0d0"/></svg>');
+
+        function safeImg(img) {
+            return (img && img !== 'null' && img !== 'undefined' && img.trim() !== '') ? img : IMG_PLACEHOLDER;
+        }
+
+        function formatMoney(number) {
+            return number.toLocaleString("vi-VN") + "đ";
+        }
+
+        function isLoggedIn() {
+            return localStorage.getItem("isLogin") === "true";
+        }
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem("cart")) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            var cart = getCart();
+            var totalQty = 0;
+
+            for (var i = 0; i < cart.length; i++) {
+                totalQty += cart[i].qty;
+            }
+
+            var cartCount = document.getElementById("cart-count");
+
+            if (cartCount) {
+                cartCount.innerHTML = totalQty;
+            }
+        }
+
+        function loadAccountInfo() {
+            var loginUser = localStorage.getItem("loginUser") || "Khách hàng";
+            var loginEmail = localStorage.getItem("loginEmail") || "Chưa có email";
+
+            var customerName = localStorage.getItem("customerName") || loginUser;
+            var customerPhone = localStorage.getItem("customerPhone") || "Chưa có số điện thoại";
+            var customerAddress = localStorage.getItem("customerAddress") || "";
+
+            document.getElementById("customer-name").innerHTML = customerName;
+            document.getElementById("customer-phone").innerHTML = customerPhone;
+            document.getElementById("customer-email").innerHTML = "Email: " + loginEmail;
+            document.getElementById("account-name").innerHTML = loginUser;
+
+            var addressText = document.getElementById("customer-address-text");
+
+            if (customerAddress !== "") {
+                addressText.innerHTML = customerAddress;
+                addressText.classList.remove("no-address");
+            } else {
+                addressText.innerHTML = "Chưa có địa chỉ nhận hàng";
+                addressText.classList.add("no-address");
+            }
+        }
+
+        function getSelectedItems() {
+            var cart = getCart();
+            var selected = [];
+
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].checked === true || cart[i].checked === undefined) {
+                    selected.push(cart[i]);
+                }
+            }
+
+            return selected;
+        }
+
+        function loadOrderPage() {
+            if (!isLoggedIn()) {
+                showToast('Bạn cần đăng nhập trước khi đặt hàng!', 'warning', 2500);
+                setTimeout(function() { window.location.href = "Login.sign/login.html"; }, 1200);
+                return;
+            }
+
+            loadAccountInfo();
+            updateCartCount();
+
+            var items = getSelectedItems();
+            var orderProducts = document.getElementById("order-products");
+
+            if (items.length === 0) {
+                document.querySelector(".page").innerHTML =
+                    '<div class="empty-box">Bạn chưa chọn sản phẩm nào để đặt hàng.<br><br>' +
+                    '<a href="giohang.html" class="btn-back">Quay lại giỏ hàng</a></div>';
+                return;
+            }
+
+            var html = "";
+            var productTotal = 0;
+
+            html += '<tr>';
+            html += '<td colspan="4" class="shop-row">BABY STORE</td>';
+            html += '</tr>';
+
+            for (var i = 0; i < items.length; i++) {
+                var itemTotal = items[i].price * items[i].qty;
+                productTotal += itemTotal;
+
+                html += '<tr>';
+                html += '<td>';
+                html += '<div class="product-info">';
+                html += '<img src="' + safeImg(items[i].img) + '" class="product-img" onerror="this.onerror=null;this.src=\'' + IMG_PLACEHOLDER + '\'">';
+                html += '<div>' + items[i].name + '</div>';
+                html += '</div>';
+                html += '</td>';
+                html += '<td class="text-right">' + formatMoney(items[i].price) + '</td>';
+                html += '<td class="text-center">' + items[i].qty + '</td>';
+                html += '<td class="text-right">' + formatMoney(itemTotal) + '</td>';
+                html += '</tr>';
+            }
+
+            orderProducts.innerHTML = html;
+
+            document.getElementById("product-total").innerHTML = formatMoney(productTotal);
+            document.getElementById("ship-total").innerHTML = formatMoney(SHIPPING_FEE);
+            document.getElementById("shipping-money").innerHTML = formatMoney(SHIPPING_FEE);
+            document.getElementById("final-total").innerHTML = formatMoney(productTotal + SHIPPING_FEE);
+        }
+
+        function openAddressPopup() {
+            var modal = document.getElementById("addressModal");
+
+            document.getElementById("modalName").value =
+                localStorage.getItem("customerName") ||
+                localStorage.getItem("loginUser") ||
+                "";
+
+            document.getElementById("modalPhone").value =
+                localStorage.getItem("customerPhone") || "";
+
+            document.getElementById("modalProvince").value =
+                localStorage.getItem("customerProvince") || "";
+
+            document.getElementById("modalDistrict").value =
+                localStorage.getItem("customerDistrict") || "";
+
+            document.getElementById("modalWard").value =
+                localStorage.getItem("customerWard") || "";
+
+            document.getElementById("modalDetail").value =
+                localStorage.getItem("customerDetail") || "";
+
+            selectedAddressType = localStorage.getItem("addressType") || "Nhà Riêng";
+            updateTypeButtonActive();
+
+            modal.style.display = "flex";
+        }
+
+        function closeAddressPopup() {
+            document.getElementById("addressModal").style.display = "none";
+        }
+
+        function updateTypeButtonActive() {
+            var typeButtons = document.getElementsByClassName("type-btn");
+
+            for (var i = 0; i < typeButtons.length; i++) {
+                typeButtons[i].classList.remove("active");
+
+                if (typeButtons[i].getAttribute("data-type") === selectedAddressType) {
+                    typeButtons[i].classList.add("active");
+                }
+            }
+        }
+
+        function saveAddressInfo() {
+            var name = document.getElementById("modalName").value.trim();
+            var phone = document.getElementById("modalPhone").value.trim();
+            var province = document.getElementById("modalProvince").value.trim();
+            var district = document.getElementById("modalDistrict").value.trim();
+            var ward = document.getElementById("modalWard").value.trim();
+            var detail = document.getElementById("modalDetail").value.trim();
+            var isDefault = document.getElementById("defaultAddress").checked;
+
+            if (name === "") {
+                showToast('Vui lòng nhập họ và tên!', 'warning');
+                return;
+            }
+
+            if (phone === "") {
+                showToast('Vui lòng nhập số điện thoại!', 'warning');
+                return;
+            }
+
+            if (phone.length < 10) {
+                showToast('Số điện thoại chưa đúng! Vui lòng nhập ít nhất 10 số.', 'error');
+                return;
+            }
+
+            if (province === "" || district === "" || ward === "" || detail === "") {
+                showToast('Vui lòng nhập đầy đủ địa chỉ!', 'warning');
+                return;
+            }
+
+            var fullAddress = detail + ", " + ward + ", " + district + ", " + province + " - " + selectedAddressType;
+
+            localStorage.setItem("customerName", name);
+            localStorage.setItem("customerPhone", phone);
+            localStorage.setItem("customerProvince", province);
+            localStorage.setItem("customerDistrict", district);
+            localStorage.setItem("customerWard", ward);
+            localStorage.setItem("customerDetail", detail);
+            localStorage.setItem("customerAddress", fullAddress);
+            localStorage.setItem("addressType", selectedAddressType);
+            localStorage.setItem("defaultAddress", isDefault ? "true" : "false");
+
+            loadAccountInfo();
+            closeAddressPopup();
+        }
+
+        function setupAddressPopup() {
+            var openBtn = document.getElementById("openAddressModal");
+            var closeBtn = document.getElementById("closeAddressModal");
+            var saveBtn = document.getElementById("saveAddress");
+            var modal = document.getElementById("addressModal");
+            var phoneInput = document.getElementById("modalPhone");
+            var typeButtons = document.getElementsByClassName("type-btn");
+
+            openBtn.onclick = function () {
+                openAddressPopup();
+            };
+
+            closeBtn.onclick = function () {
+                closeAddressPopup();
+            };
+
+            saveBtn.onclick = function () {
+                saveAddressInfo();
+            };
+
+            modal.onclick = function (e) {
+                if (e.target === modal) {
+                    closeAddressPopup();
+                }
+            };
+
+            phoneInput.addEventListener("input", function () {
+                this.value = this.value.replace(/[^0-9]/g, "");
+            });
+
+            for (var i = 0; i < typeButtons.length; i++) {
+                typeButtons[i].onclick = function () {
+                    selectedAddressType = this.getAttribute("data-type");
+                    updateTypeButtonActive();
+                };
+            }
+        }
+
+        function placeOrder() {
+            var address = localStorage.getItem("customerAddress") || "";
+            var phone = localStorage.getItem("customerPhone") || "";
+            var customerName = localStorage.getItem("customerName") || localStorage.getItem("loginUser") || "Khách hàng";
+
+            if (address === "" || phone === "") {
+                showToast('Vui lòng nhập địa chỉ nhận hàng!', 'warning', 2500);
+                openAddressPopup();
+                return;
+            }
+
+            var cart = getCart();
+            var selected = getSelectedItems();
+
+            if (selected.length === 0) {
+                showToast('Bạn chưa chọn sản phẩm nào để đặt hàng!', 'warning', 2500);
+                return;
+            }
+
+            var productTotal = 0;
+
+            for (var i = 0; i < selected.length; i++) {
+                productTotal += selected[i].price * selected[i].qty;
+            }
+
+            var order = {
+                id: "DH" + new Date().getTime(),
+                user: customerName,
+                phone: phone,
+                email: localStorage.getItem("loginEmail") || "",
+                address: address,
+                note: document.getElementById("note").value,
+                items: selected,
+                productTotal: productTotal,
+                shippingFee: SHIPPING_FEE,
+                finalTotal: productTotal + SHIPPING_FEE,
+                payment: "Thanh toán khi nhận hàng",
+                status: "Đã đặt hàng",
+                createdAt: new Date().toLocaleString("vi-VN")
+            };
+
+            var orders = JSON.parse(localStorage.getItem("orders")) || [];
+            orders.push(order);
+            localStorage.setItem("orders", JSON.stringify(orders));
+
+            // Gửi đơn hàng lên Formspree để backup
+            var FORMSPREE_ORDER_URL = 'https://formspree.io/f/xykvkbvr';
+            var itemsSummary = order.items.map(function(it) {
+                return it.name + ' x' + it.qty + ' = ' + (it.price * it.qty).toLocaleString('vi-VN') + 'đ';
+            }).join(' | ');
+            fetch(FORMSPREE_ORDER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: '[BabyStore] Đơn hàng mới: ' + order.id,
+                    ma_don_hang: order.id,
+                    khach_hang: order.user,
+                    so_dien_thoai: order.phone,
+                    email: order.email,
+                    dia_chi: order.address,
+                    san_pham: itemsSummary,
+                    tong_tien: order.finalTotal.toLocaleString('vi-VN') + 'đ',
+                    phuong_thuc_thanh_toan: order.payment,
+                    ghi_chu: order.note || '',
+                    thoi_gian: order.createdAt
+                })
+            }).catch(function() {}); // Bỏ qua lỗi mạng, không ảnh hưởng UX
+
+            var newCart = [];
+
+            for (var j = 0; j < cart.length; j++) {
+                if (cart[j].checked !== true && cart[j].checked !== undefined) {
+                    newCart.push(cart[j]);
+                }
+            }
+
+            saveCart(newCart);
+
+            // Hiển thị thông báo đặt hàng thành công đẹp
+            var successOverlay = document.createElement('div');
+            successOverlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;';
+            successOverlay.innerHTML =
+                '<div style="background:#fff;border-radius:14px;padding:36px 32px;max-width:400px;width:92%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.25);font-family:Arial,sans-serif;">' +
+                    '<div style="font-size:56px;margin-bottom:12px;">🎉</div>' +
+                    '<h3 style="color:#2e7d32;margin:0 0 10px;font-size:22px;">Đặt hàng thành công!</h3>' +
+                    '<p style="color:#555;font-size:14px;margin:0 0 6px;">Cảm ơn bạn đã mua sắm tại BABY STORE</p>' +
+                    '<p style="color:#a00000;font-weight:bold;font-size:13px;margin:0 0 24px;">Mã đơn hàng: ' + order.id + '</p>' +
+                    '<button onclick="window.location.href=\'donhang.html\'" style="background:#a00000;color:#fff;border:none;padding:12px 32px;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;width:100%;">Xem đơn hàng →</button>' +
+                '</div>';
+            document.body.appendChild(successOverlay);
+        }
+
+        setupAddressPopup();
+        loadOrderPage();
+    </script>
+
+<script src="common.js"></script>
+</body>
+</html>
